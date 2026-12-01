@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colin McGregor · Projects</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Agentic AI and automation projects by Colin McGregor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same colours and fonts as the project write-ups */
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --fg: #17211d;
+  --muted: #55625c;
+  --rule: #dde4e0;
+  --accent: #1f6f5c;
+  --accent-tint: rgba(31, 111, 92, 0.10);
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111715; --surface: #18201d; --fg: #e3ebe7; --muted: #9aa8a1;
+    --rule: #2a3530; --accent: #5cc3a6; --accent-tint: rgba(92, 195, 166, 0.14);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.65 var(--body);
+  padding-inline: 20px; padding-block: 56px 80px;
+}
+main { max-width: 860px; margin-inline: auto; display: grid; gap: 48px; }
+header { display: grid; gap: 12px; padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1, h2 { font-family: var(--display); margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+p { margin: 0; max-width: 66ch; }
+.intro { font-size: 1.12rem; color: var(--muted); }
+a { color: var(--accent); }
+.contact { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.95rem; }
+
+/* Project cards */
+.projects { display: grid; gap: 28px; }
+.card {
+  display: grid; grid-template-columns: 280px 1fr; gap: 24px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 20px; align-items: start;
+}
+.thumb { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #fff; aspect-ratio: 16 / 10; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.card-body { display: grid; gap: 12px; }
+.tools { font: 400 12.5px/1.5 var(--mono); color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.button {
+  display: inline-block; padding: 7px 14px; border-radius: 6px; text-decoration: none;
+  font-weight: 600; font-size: 0.93rem; border: 1px solid var(--accent);
+}
+.button.primary { background: var(--accent); color: var(--surface); }
+.button.secondary { color: var(--accent); }
+.button:hover { filter: brightness(1.1); }
+footer { color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--rule); padding-top: 24px; }
+@media (max-width: 640px) {
+  .card { grid-template-columns: 1fr; }
+  body { padding-block: 36px 56px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Projects</p>
+    <h1>Colin McGregor</h1>
+    <p class="intro">Agentic AI and automation projects. Each one has a short write-up covering the problem, design decisions, results and cost, plus the full workflows on GitHub.</p>
+    <p class="contact">
+      <!-- TODO: replace # with your LinkedIn profile URL -->
+      <a href="#">LinkedIn</a>
+      <a href="https://github.com/colinm77">GitHub</a>
+    </p>
+  </header>
+
+  <section class="projects" aria-label="Projects">
+
+    <!-- ===== PROJECT CARD: copy from here to the matching END line to add a project ===== -->
+    <article class="card">
+      <div class="thumb"><img src="https://colinm77.github.io/mira_capstone/screenshots/canvas_mira_main.png" alt="n8n canvas of the AI Project Intelligence Assistant" loading="lazy"></div>
+      <div class="card-body">
+        <h2>AI Project Intelligence Assistant</h2>
+        <p>An assistant that helps Technical Project Managers plan projects, assess risks and report status. A router sends each request to one of four specialist agents, code does every calculation, and a person approves every outside email. An evaluation workflow with LLM judges took it from 7 of 17 tests passing to 17 of 17.</p>
+        <p class="tools">n8n · OpenAI · Slack · Gmail · Google Docs · Google Sheets · Langfuse</p>
+        <div class="links">
+          <a class="button primary" href="https://colinm77.github.io/mira_capstone/writeup.html">Read the write-up</a>
+          <a class="button secondary" href="https://github.com/colinm77/mira_capstone">Code on GitHub</a>
+        </div>
+      </div>
+    </article>
+    <!-- ===== END PROJECT CARD ===== -->
+
+    <!-- ===== PROJECT CARD ===== -->
+    <article class="card">
+      <div class="thumb"><img src="https://colinm77.github.io/ebird-n8n-digest/docs/images/daily-digest.png" alt="n8n canvas of the eBird daily digest workflow" loading="lazy"></div>
+      <div class="card-body">
+        <h2>eBird Digest &amp; Slack Chat Agent</h2>
+        <p>A multi-agent system that turns about 10 daily eBird rare bird alert emails and my calendar into one Slack digest, saves every sighting as a structured record, and answers follow-up questions about any bird in Slack. Running live daily for under $0.30 a month.</p>
+        <p class="tools">n8n · OpenAI · Slack · Gmail · Google Calendar · Google Sheets</p>
+        <div class="links">
+          <a class="button primary" href="https://colinm77.github.io/ebird-n8n-digest/docs/write-up.html">Read the write-up</a>
+          <a class="button secondary" href="https://github.com/colinm77/ebird-n8n-digest">Code on GitHub</a>
+        </div>
+      </div>
+    </article>
+    <!-- ===== END PROJECT CARD ===== -->
+
+  </section>
+
+  <footer>Last updated November 2026</footer>
+</main>
+</body>
+</html>
